@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apology Letter from Vikas to Jina</title>
+    <style>
+        body {
+            background-color: pink;
+            color: red;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .letter {
+            background-color: yellow;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 600px;
+            text-align: left;
+        }
+        #apology-message {
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        #remaining-letter {
+            opacity: 0;
+            animation: fadeIn 5s forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="letter">
+        <div id="apology-message">Dear Jina, I am truly sorry for my actions and the hurt I caused you.</div>
+        <div id="remaining-letter">
+            I realize now that I was wrong, and I deeply regret not communicating better. Please forgive me, and let's work on rebuilding our trust. I value our relationship and hope we can move forward together. With sincere apologies, Vikas.
+        </div>
+    </div>
+
+    <script>
+        // Simple word-by-word reveal for the remaining letter
+        const remainingText = "I realize now that I was wrong, and I deeply regret not communicating better. Please forgive me, and let's work on rebuilding our trust. I value our relationship and hope we can move forward together. With sincere apologies, Vikas.";
+        const words = remainingText.split(' ');
+        const container = document.getElementById('remaining-letter');
+        container.innerHTML = ''; // Clear initial content
+
+        let index = 0;
+        const interval = setInterval(() => {
+            if (index < words.length) {
+                container.innerHTML += words[index] + ' ';
+                index++;
+            } else {
+                clearInterval(interval);
+            }
+        }, 300); // Adjust speed as needed (300ms per word)
+    </script>
+</body>
+</html>
